@@ -52,7 +52,29 @@ public sealed class ProviderHost : ContentControl
         throw new InvalidOperationException(
             $"Requested factory of type {typeof(T)} isn't registered.");
     }
+    public bool TryGetValue<T>(out T? value)
+    {
+        if (_providedObjects.TryGetValue(typeof(T), out var registered))
+        {
+            value = (T)registered;
+            return true;
+        }
 
+        value = default;
+        return false;
+    }
+
+    public bool TryGetFactoryValue<T>(out T? value)
+    {
+        if (_providedFactories.TryGetValue(typeof(T), out var factory))
+        {
+            value = (T)factory();
+            return true;
+        }
+
+        value = default;
+        return false;
+    }
     private readonly Dictionary<Type, object> _providedObjects = new();
     private readonly Dictionary<Type, Func<object>> _providedFactories = new();
 }

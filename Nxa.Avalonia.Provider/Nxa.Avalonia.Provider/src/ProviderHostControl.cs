@@ -30,13 +30,11 @@ public sealed class ProviderHost : ContentControl
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
     /// <exception cref="InvalidOperationException"></exception>
-    public T GetValue<T>()
+    public T? GetValue<T>()
     {
         if (_providedObjects.TryGetValue(typeof(T), out var value))
             return (T)value;
-
-        throw new InvalidOperationException(
-            $"Requested object of type {typeof(T)} isn't registered.");
+        return default;
     }
     /// <summary>
     /// Get a value from a factory
@@ -44,13 +42,11 @@ public sealed class ProviderHost : ContentControl
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
     /// <exception cref="InvalidOperationException"></exception>
-    public T GetFactoryValue<T>()
+    public T? GetFactoryValue<T>()
     {
         if (_providedFactories.TryGetValue(typeof(T), out var factory))
             return (T)factory();
-
-        throw new InvalidOperationException(
-            $"Requested factory of type {typeof(T)} isn't registered.");
+        return default;
     }
     public bool TryGetValue<T>(out T? value)
     {

@@ -1,3 +1,4 @@
 using Avalonia.Markup.Declarative;
+using Nxa.Avalonia.Provider;
 
-[assembly: GenerateMarkupExtensionsForAvalonia(true)]
+[assembly: GenerateMarkupExtensionsForAssembly(typeof(ProviderHost))]

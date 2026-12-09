@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
 
     <PackageId>Nxa.Avalonia.Provider</PackageId>
-    <Version>0.1.5</Version>
+    <Version>0.1.6</Version>
     <Authors>Nxa Lab</Authors>
     <Company>Nxa Lab</Company>
     <Product>Nxa.Avalonia.Provider</Product>
